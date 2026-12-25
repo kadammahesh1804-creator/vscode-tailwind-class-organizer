@@ -1,0 +1,76 @@
+{
+  "name": "tailwind-class-organizer",
+  "displayName": "Tailwind Class Organizer",
+  "description": "Zero-dependency Tailwind CSS class sorter, duplicate remover, and usage analyzer. Lightweight and instant for low-RAM PCs.",
+  "version": "1.0.0",
+  "publisher": "kadammahesh1804-creator",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "tailwind",
+    "tailwindcss",
+    "css",
+    "sort",
+    "classes",
+    "formatter",
+    "free"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kadammahesh1804-creator/vscode-tailwind-class-organizer.git"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:vue",
+    "onLanguage:svelte"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tailwindOrganizer.sortFile",
+        "title": "Tailwind Organizer: Sort & Deduplicate Classes in File"
+      },
+      {
+        "command": "tailwindOrganizer.removeDuplicates",
+        "title": "Tailwind Organizer: Remove Duplicate Classes Only"
+      },
+      {
+        "command": "tailwindOrganizer.analyzeFile",
+        "title": "Tailwind Organizer: Analyze Class Usage"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tailwindOrganizer.sortFile",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Tailwind Class Organizer",
+      "properties": {
+        "tailwindOrganizer.sortOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically sort and deduplicate Tailwind CSS classes when saving supported files."
+        },
+        "tailwindOrganizer.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the total Tailwind class count in the status bar."
+        }
+      }
+    }
+  }
+}
